@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 mapfile -t quotes <<'QUOTES'
+"Writing small programs everyday sums up to a big project." — Nikhil Kumar
 "Stay hungry, stay foolish." — Steve Jobs
 "First, solve the problem. Then, write the code." — John Johnson
 "Simplicity is prerequisite for reliability." — Edsger W. Dijkstra
@@ -248,6 +249,7 @@ mapfile -t quotes <<'QUOTES'
 "Good ideas are rare. When you find something that works, you've found gold. But instead of mining it, we go looking for more gold."
 “Often, the more money you make the more money you spend; that’s why more money doesn’t make you rich — assets make you rich.” — Robert Kiyosaki
 “The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.” — Brian Kernighan
+"Because of your smile, you make life more beautiful." — Thich Nhat Hanh
 QUOTES
 
 count=${#quotes[@]}
