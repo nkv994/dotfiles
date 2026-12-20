@@ -11,7 +11,6 @@ for _, monitor in ipairs(hl.get_monitors()) do
 end
 
 -- External monitor (manually set mode and scaling)
--- External monitor (manually set mode and scaling)
 hl.monitor({
     output = "desc:Dell Inc. DELL P1917S NGRP68260BQB",
     mode = "1280x1024@75.03Hz",
@@ -24,6 +23,13 @@ hl.monitor({
     mode = "2560x1440@180.00Hz",
     position = "0x0",
     scale = 1,
+})
+
+hl.monitor({
+	output = "desc:HP Inc. HP P27 G5 CNC4142QT4",
+	mode = "1920x1080@74.97Hz",
+	position = "0x0",
+	scale = 1,
 })
 
 -- Fujitsu UH-X laptop's screen
