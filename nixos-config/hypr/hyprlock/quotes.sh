@@ -250,6 +250,7 @@ mapfile -t quotes <<'QUOTES'
 “Often, the more money you make the more money you spend; that’s why more money doesn’t make you rich — assets make you rich.” — Robert Kiyosaki
 “The most effective debugging tool is still careful thought, coupled with judiciously placed print statements.” — Brian Kernighan
 "Because of your smile, you make life more beautiful." — Thich Nhat Hanh
+“No amount of money ever bought a second of time.” — Tony Stark in Avengers: Endgame
 QUOTES
 
 count=${#quotes[@]}
