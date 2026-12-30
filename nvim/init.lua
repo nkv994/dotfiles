@@ -23,20 +23,35 @@ vim.opt.spell = false -- enable spell check (may need to download language packa
 vim.opt.swapfile = true -- disable creating swap file
 --vim.opt.backupdir = '~/.cache/vim' -- directory to store backup files
 vim.g.have_nerd_font = true -- to get various nerd font icons
---
---
---- Setting Keymaps ---
+
+
+
+--=====================
+--- SETTING KEYMAPS ---
+--=====================
+
 local map = vim.keymap.set
--- normal mode --
+
+-- In the NORMAL mode
 map("n", "<C-S-Tab>", ":tabprevious<CR>")
 map("n", "<C-Tab>",   ":tabnext<CR>")
 map("n", "<C-t>",     ":tabnew<CR>")
--- insert mode --
+
+-- In the INSERT mode
 map("i", "<C-S-Tab>", "<Esc>:tabprevious<CR>i")
 map("i", "<C-Tab>",   "<Esc>:tabnext<CR>i")
 map("i", "<C-t>",     "<Esc>:tabnew<CR>")
---
---
+
+--=====================
+
+
+
+--============================================
+--- SETTING UP Vim PLUGINS USING vim-plug? ---
+--- (I've to get more context-knowledge    ---
+--- regarding the same.)                   ---
+--============================================
+
 vim.cmd([[
 	call plug#begin('~/.local/share/nvim/plugged')
 	Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
@@ -45,20 +60,31 @@ vim.cmd([[
 	Plug 'DavyJonesStockings/iceclimber.nvim'
 	call plug#end()
 ]])
+
+-- Setting-up iceclimber
 require("iceclimber").setup({})
---
---
---- Floating Ranger in Neovim ---
+
+--============================================
+
+
+
+--===============================
+--- FLOATING Ranger IN Neovim ---
+--===============================
+
 local function open_floating_ranger()
 	local tmpfile = vim.fn.tempname()
--- floating window size --
+
+-- Floating window size --
 local width = math.floor(vim.o.columns * 0.8)
 local height = math.floor(vim.o.lines * 0.8)
 local row = math.floor((vim.o.lines - height) / 2)
 local col = math.floor((vim.o.columns - width) / 2)
--- create buffer --
+
+-- Create buffer
 local buf = vim.api.nvim_create_buf(false, true)
--- window options --
+
+-- Window options
 local win = vim.api.nvim_open_win(buf, true, {
 	relative = "editor",
 	width = width,
@@ -68,11 +94,14 @@ local win = vim.api.nvim_open_win(buf, true, {
 	style = "minimal",
 	border = "rounded"
 })
--- open ranger in terminal --
+
+-- Open Ranger in terminal
 vim.fn.termopen({'ranger', '--choosefile='.. tmpfile})
--- enter terminal insert mode --
+
+-- Enter the terminal's INSERT mode 
 vim.cmd('startinsert')
--- start ranger --
+
+-- Start ranger
 vim.api.nvim_create_autocmd("TermClose", {
 	buffer = buf,
 	once = true,
@@ -88,9 +117,87 @@ vim.api.nvim_create_autocmd("TermClose", {
 	end,
 })
 end
--- user command --
+
+-- User command
 vim.api.nvim_create_user_command('Ranger', open_floating_ranger, {})
--- keybinding --
+
+-- Keybinding 
 vim.keymap.set('n', '<leader>r', open_floating_ranger, { silent = true })
 vim.cmd.colorscheme("morning")
 vim.cmd.colorscheme("evening") -- to toggle evening colorscheme
+
+--===============================
+
+
+
+--==============================
+--- reStructuredText PREVIEW ---
+--==============================
+
+local function rst_preview()
+    -- Save the current buffer before rendering.
+    vim.cmd("update")
+
+    local source = vim.fn.expand("%:p")
+
+    if source == "" then
+	vim.notify("No file is currently open.", vim.log.levels.ERROR)
+	return
+    end
+
+    if vim.fn.executable("rst2html") == 0 then
+	vim.notify(
+	    "Docutils is not installed. Install `python3-docutils`.",
+	    vim.log.levels.ERROR
+	)
+	return
+    end
+
+    -- Generate HTML in a temporary location.
+    local output = vim.fn.tempname() .. ".html"
+
+    vim.fn.jobstart({
+	"rst2html",
+	source,
+	output
+    }, {
+	on_exit = function(_, code)
+	    vim.schedule(function()
+		if code ~= 0 then
+		    vim.notify(
+			"RST rendering failed.",
+			vim.log.levels.ERROR
+		    )
+		    return
+		end
+
+		-- Open rendered HTML in the default browser.
+		vim.fn.jobstart({
+		    "xdg-open",
+		    output
+		}, {
+		    detach = true
+		})
+
+		vim.notify("RST preview generated.")
+	    end)
+	end
+    })
+end
+
+-- User commmand
+vim.api.nvim_create_user_command(
+    "RSTPreview",
+    rst_preview,
+    {}
+)
+
+-- Keybinding
+vim.keymap.set(
+    "n",
+    "<leader>p",
+    rst_preview,
+    { desc = "Preview reStructuredText" }
+)
+
+--==============================
