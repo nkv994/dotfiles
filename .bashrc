@@ -160,14 +160,20 @@ export NVM_DIR="$HOME/.nvm"
 alias la='ls -A'
 
 # Start tmux automatically
-# if command -v tmux >/dev/null 2>&1; then
-#     if [ -z "$TMUX" ]; then
-#         tmux
-#     fi
-# fi
+if command -v tmux >/dev/null 2>&1; then
+    if [ -z "$TMUX" ]; then
+        tmux
+    fi
+fi
 
 # Commented because of version conflicts with system's GLIBCXX libraries
 ## Adding ise command 
 #source /opt/Xilinx/14.7/ISE_DS/settings64.sh >/dev/null
+
+LLVM_BIN="$HOME/Documents/git-repo/llvm-project/build/bin"
+
+if [ -d "$LLVM_BIN" ]; then
+    export PATH="$LLVM_BIN:$PATH"
+fi
 
 alias clear="echo -e \"\033c\""
